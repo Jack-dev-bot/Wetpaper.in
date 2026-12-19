@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="WetPaper — creative production, development, and gaming technology services.">
+<title>WetPaper — Digital services and technology</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<script defer src="desk.js"></script><script defer src="motion.js"></script></head>
+<body><canvas id="world" aria-hidden="true"></canvas><button id="pause" aria-label="Pause animation">Ⅱ</button>
+<header class="topbar">
+<a class="brand" href="#home" aria-label="WetPaper home"><svg viewBox="0 0 50 34" aria-hidden="true"><path d="M0 3h10l5 16L23 3h8L16 32H9zM23 24L34 3h6L29 24zM30 32L43 3h7L37 32z"/></svg>WetPaper<span>.</span></a>
+<nav aria-label="Main navigation"><a href="#home">Home</a><a href="#studio">Studio</a><a href="#underground">Underground</a><a href="#process">Process</a></nav>
+<div class="tools"><button class="btn secondary" data-view="Tickets">Support</button><button class="btn primary header-cta" data-request>Get started</button></div>
+<button class="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+</header>
+<nav id="mobile-nav" hidden aria-label="Mobile navigation"><a href="#home">Home</a><a href="#studio">Studio services</a><a href="#underground">Underground services</a><a href="#process">Process</a><button data-view="Payments">Payments</button><button data-view="Discord">Discord</button><button data-view="Admin">Admin demo</button><button data-request>Get started</button></nav>
+<main>
+<section class="hero" id="home">
+ <div class="hero-bg" aria-hidden="true"></div>
+ <div class="wrap hero-inner">
+ <div class="hero-copy">
+ <div class="eyebrow"><span class="line"></span> INDEPENDENT DIGITAL STUDIO</div>
+ <h1>WetPaper<em>.</em></h1>
+ <p>Design, development and gaming support for creators, teams and online communities.</p>
+ <div class="hero-actions"><a class="btn primary" href="#studio">Studio</a><a class="btn secondary" href="#underground">Underground</a></div>
+ </div>
+
+ </div>
+ <div class="wrap hero-foot"><div class="shortcuts"><button data-view="Tickets">Tickets</button><button data-view="Payments">Payments</button><button data-view="Discord">Discord</button><button data-view="Admin">Admin</button></div><a href="#studio">SCROLL TO EXPLORE</a></div>
+</section>
+<section class="catalog wrap" id="studio">
+ <div class="section-head"><div><div class="eyebrow"><span class="line"></span> DESIGN & DEVELOPMENT</div><h2>Studio.</h2></div><p>Editing, design, development, and online presence. Choose a service to see what we can build together.</p></div>
+ <div class="filter-row" role="group" aria-label="Filter studio services"></div>
+ <div class="service-grid" id="studio-grid"></div>
+</section>
+<section class="tech-band" id="underground">
+ <div class="wrap catalog">
+ <div class="section-head"><div><div class="eyebrow"><span class="line"></span> GAMING & TECHNOLOGY</div><h2>Underground.</h2></div><p>Explore gaming support, approved custom content, and authorized security projects.</p></div>
+ <div class="game-filters" role="group" aria-label="Filter Underground services"></div><div class="service-grid" id="tech-grid"></div>
+ <div class="scope"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-8 10-8 10s-8-5-8-10V6l8-4zM9 12l2 2 4-4"/></svg><p>Technical services require authorization and compliance with the relevant platform's rules. Requests for cheating, unauthorized access, or targeting other players are excluded.</p></div>
+ </div>
+</section>
+<section class="wrap process" id="process">
+ <div class="section-head"><div><div class="eyebrow"><span class="line"></span> WORK WITH WETPAPER</div><h2>From idea to delivery.</h2></div><p>Tell us what you need, review the scope, and agree on the details before work begins.</p></div>
+ <div class="process-grid"><div><span class="step-icon">01</span><h3>Choose a service</h3><p>Explore the catalog and select the right service for your project.</p></div><div><span class="step-icon">02</span><h3>Prepare your brief</h3><p>Describe your goals, platform, requirements, and preferred timeline.</p></div><div><span class="step-icon">03</span><h3>Confirm the project</h3><p>Share your brief with WetPaper to discuss pricing, delivery, and scope.</p></div></div>
+ <div class="cta"><div><h2>Let's make it happen.</h2><p>Your next project starts with a brief.</p></div><button class="btn primary" data-request>Create a request</button></div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#home"><svg viewBox="0 0 50 34" aria-hidden="true"><path d="M0 3h10l5 16L23 3h8L16 32H9zM23 24L34 3h6L29 24zM30 32L43 3h7L37 32z"/></svg>WetPaper<span>.</span></a><span>Digital services & technology</span><div><a href="#studio">Studio</a><a href="#underground">Underground</a><a href="#process">Process</a></div></div></footer>
+<dialog id="detail" aria-labelledby="detail-title"><button class="close" aria-label="Close details">×</button><div id="detail-body"></div></dialog>
+<dialog id="request" aria-labelledby="request-title"><button class="close" aria-label="Close request">×</button><div class="eyebrow">PROJECT INQUIRY</div><h2 id="request-title">Tell us about your project.</h2><form id="request-form">
+<label for="service">Service</label><select id="service" required></select>
+<div class="form-row"><div><label for="name">Name or username</label><input id="name" maxlength="80" placeholder="Your name" required></div><div><label for="timeline">Preferred timeline</label><select id="timeline"><option>Flexible</option><option>Within a week</option><option>Within a month</option><option>Later</option></select></div></div>
+<label for="brief">Project requirements</label><textarea id="brief" required maxlength="2000" rows="4" placeholder="What do you want to create or resolve?"></textarea>
+<label class="check"><input id="confirm" type="checkbox" required><span>I am authorized to request this work and will follow applicable platform rules.</span></label>
+<button class="btn primary" type="submit">Prepare request</button>
+</form><div id="prepared" hidden><button class="btn primary" id="ticketBrief">Open demo ticket</button><p>Your request is ready to share. It has been prepared locally and has not been sent.</p><textarea id="output" readonly rows="8" aria-label="Prepared request"></textarea><div class="request-actions"><button id="copy" class="btn primary">Copy request</button><button id="download" class="btn secondary">Download brief</button><button id="edit" class="btn secondary">Edit</button></div><p id="feedback" role="status"></p></div></dialog>
+<dialog id="desk" aria-labelledby="desk-title"><button class="close" aria-label="Close support">×</button>
+<div class="eyebrow">WETPAPER / DEMO</div><h2 id="desk-title">Support desk</h2>
+<nav class="views" aria-label="Support desk"><button data-view="Tickets">Tickets</button><button data-view="Payments">Payments</button><button data-view="Discord">Discord</button><button data-view="Admin">Admin</button></nav>
+<div id="panel"></div><p id="note" role="status"></p><small id="local">Demo only · Saved in this browser · No messages or money sent</small></dialog></body>
+</html>
